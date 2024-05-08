@@ -22,3 +22,10 @@ Das Fahren im Zickzack-Kurs mutet nicht sonderlich ästhetisch an und ist auch n
 
 # Proportionalregler
 
+Wie bereits im vorhergegangen Kapitel erwähnt, sorgt ein Proportionalregler oder auch P-Regler dafür, dass der Lenkeinschlag proportional von der Abweichung zur gewünschten Spur gewählt wird. Es wird somit ein mathematischer Zusammenhang zwischen dem Lenkeinschlag und der Abweichung zur gewünschten Spur hergestellt. Die Abweichung von der gewünschten Spur wird in der Sprache der Regelungstechniker auch Regelabweichung genannt und üblicherweise mit dem Buchstaben $e$ wie _Error_ gekennzeichnet. Der gewünschte Wert für eine bestimmte Spur wird Sollwert oder auch Führungsgröße genannt und mit dem Buchstaben $w$ gekennzeichnet. Die tatsächliche Spur, der Istwert wird Regelgröße genannt und mit dem Buchstaben $y$ gekennzeichnet. Mathematisch lässt sich das wie folgt ausdrücken:
+$$e = w - y$$
+Die Differenz aus Sollwert $w$ und Istwert $y$ oder in der Sprache der Regelungstechniker die Differenz zwischen Führungsgröße $w$ und Regelgröße $y$ ist die Regelabweichung $e$. Diese Abweichung von der gewünschten Spur müssen wir in einen Lenkeinschlag überführen. Für den Lenkeinschlag haben die Regelungstechniker auch einen eigenen Begriff eingeführt, es ist die Stellgröße $u$. Die Stellgröße $u$ berechnet sich aus der Regelabweichung $e$ über einen proportionalen Faktor $K_p$ zu
+$$u = e \cdot K_p$$
+Das waren jetzt ein 
+
+
