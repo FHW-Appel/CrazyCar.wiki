@@ -26,6 +26,52 @@ Wie bereits im vorhergegangen Kapitel erwähnt, sorgt ein Proportionalregler ode
 $$e = w - y$$
 Die Differenz aus Sollwert $w$ und Istwert $y$ oder in der Sprache der Regelungstechniker die Differenz zwischen Führungsgröße $w$ und Regelgröße $y$ ist die Regelabweichung $e$. Diese Abweichung von der gewünschten Spur müssen wir in einen Lenkeinschlag überführen. Für den Lenkeinschlag haben die Regelungstechniker auch einen eigenen Begriff eingeführt, es ist die Stellgröße $u$. Die Stellgröße $u$ berechnet sich aus der Regelabweichung $e$ über einen proportionalen Faktor $K_p$ zu
 $$u = e \cdot K_p$$
-Das waren jetzt ein 
+Ok, das waren jetzt zwei Formeln und fünf Variabeln. Aber keine Panik wir lösen das alles auf. Nehmen wir das Beispiel vom Zweipunktregler. Wir wollen uns an der rechten Wand orientieren und versuchen einen konstanten Abstand zur Wand abzufahren. Dieses mal benötigen wir keinen Korridor sondern einen einzelnen Sollwert die Führungsgröße $w$. Nehmen wir einen Abstand von `50 cm`. Unser tatsächlicher Abstand ist der Istwert, der auch Regelgröße $y$ genannt wird. Dieser Messwert wird im Programm in der Variablen `abstandrechts` zur Verfügung gestellt. Somit lässt sich schon die erste Formel komplett im Programm wie folgt abbilden:
+```c
+e = 50 - abstandrechts;
+```
+Die Variable $e$ muss noch an geeigneter Stelle im Quellcode deklariert werden:
+```c
+int16_t ro(void){
+uint16_t e;
+```
+Dies machen Sie am besten wie im oben genannten Beispiel direkt am Anfang der Funktion in der Sie den Regler implementieren.
+
+Fehlt nur noch die zweite Formel. Hier wird die eben berechnete Regelabweichung $e$ mit dem Proportionalfaktor $K_p$ multipliziert. Wenn dieser Faktor gleich $1$ ist, dann wird bei einer Abweichung von 1 cm ein Lenkeinschlag von `servo(1)` vorgenommen. Zur Erinnerung ein Lenkeinschlag von `servo(10)` entspricht ein Volleinschlag. Wenn der Proportionalfaktor $K_p$ gleich $2$ ist, dann wird bei einer Abweichung von 1 cm ein Lenkeinschlag von `servo(2)` vorgenommen. Wollen wir einen Lenkeinschlag erst bei einer Abweichung von 2 cm müssen wir einen Proportionalfaktor $K_p$ kleiner 1 wählen. Das könnten wir leicht realisieren, jedoch arbeitet der Mikrokontroller vorzugsweise mit ganzen Zahlen. Würden wir eine Multiplikation mit einer Kommazahl (Dezimalzahl) würden wir den Mikrokontroller mit einer aufwendigen Berechnung beauftragen. Hier gibt es eine elegantere Methode.
+
+Um ein Proportionalfaktor $K_p$ kleiner 1 zu realisieren multiplizieren wir die Regelabweichung mit einem Bruch, der aus einem ganzzahligen Nenner und einem ganzzahligen Teiler besteht. Besonders einfach tut sich der Mikrokontroller wenn wir als Teiler ganzzahlige vielfache von 2 verwenden: 
+```c
+u = e * 1 / 2;
+```
+oder
+```c
+u = e * 1 / 4;
+```
+oder
+```c
+u = e * 3 / 4;
+```
+Wichtig ist, dass sie erst multiplizieren und dann dividieren, denn der Mikrokontroller rundet immer ab, wenn mit ganzen Zahlen geteilt wird. Dann kann es passieren, dass Sie als Zwischenergebnis eine Null erhalten und diese Null mit dem Nennen multiplizieren und im Ergebnis Null erhalten.
+
+Sie müssen die Berechnung nicht in einer weiteren Variable u speichern. Sie können das Ergebnis direkt auf den Rückgabewert der Funktion geben:
+```c
+return e * 3 / 4;
+```
+Final müssen Sie ihren Regler noch aufrufen. Am besten Sie machen dies zum Test in der `fahren2()`-Funktion und direkt als Übergabewert der `servo()`-Funktion, dann müssen Sie das Ergebnis nicht zwischenspeichern:
+```c
+void fahren2(void){
+fahr(18);
+servo(ro());
+}
+```
+Probieren Sie den P-Regler an Ihrem Fahrzeug aus. Variieren Sie den Proportionalfaktor $K_p$. Wenn das Fahrzeug stark eiert, dann ist Ihr Faktor zu groß. Wenn das Fahrzeug zu langsam reagiert, dann ist Ihr Faktor zu gering.
+
+Sie können auch testweise die Spur ändern, indem Sie die Führungsgröße $w$ ändern, zum Beispiel in 60 cm Abstand zur rechten Wand. Sie können das Gleiche noch mal mit der linken Wand implementieren. Achten Sie in diesen Fall darauf, dass Sie dann das Vorzeichen des Proportionalfaktor $K_p$ ändern müssen. 
+
+Sie können aber auch eine Spur in Abhängigkeit von beiden Wandabständen wählen. Dies würde zu einer Änderung der Regelgröße führen.
+
+# Regelgröße ändern
+Bild Regelkreis
+
 
 
