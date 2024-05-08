@@ -33,7 +33,7 @@ e = 50 - abstandrechts;
 Die Variable $e$ muss noch an geeigneter Stelle im Quellcode deklariert werden:
 ```c
 int16_t ro(void){
-uint16_t e;
+int16_t e;
 ```
 Dies machen Sie am besten wie im oben genannten Beispiel direkt am Anfang der Funktion in der Sie den Regler implementieren.
 
@@ -55,8 +55,16 @@ Wichtig ist, dass sie erst multiplizieren und dann dividieren, denn der Mikrokon
 
 Sie müssen die Berechnung nicht in einer weiteren Variable u speichern. Sie können das Ergebnis direkt auf den Rückgabewert der Funktion geben:
 ```c
-return e * 3 / 4;
+return e * 1 / 4;
 ```
+An dieser Stelle müssen wir noch zu dem Vorzeichen des Proportionalfaktors $K_p$ ein Einwand einbringen. Es ist so, dass positive Zahlen einem Lenkeinschlag nach Rechts zugeordnet sind und negative Zahlen einem Lenkeinschlag nach links. Würden wir in unserem Fall rechts unserer Wunschspur fahren dann wäre die Regelabweichung nach unserer Formel
+$$e = w - y$$
+positiv. Wir müssen aber nach links lenken um wieder in die Spur zu kommen. Daher müssen wir das Vorzeichen drehen. Das erledigen wir wie folgt:
+```c
+return e * (-1) / 4;
+```
+Hätten wir eine Implementierung für eine linksorientierten Regler realisiert, dann hätten wir das Vorzeichen nicht drehen müssen.
+
 Final müssen Sie ihren Regler noch aufrufen. Am besten Sie machen dies zum Test in der `fahren2()`-Funktion und direkt als Übergabewert der `servo()`-Funktion, dann müssen Sie das Ergebnis nicht zwischenspeichern:
 ```c
 void fahren2(void){
