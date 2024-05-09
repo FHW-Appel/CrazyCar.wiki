@@ -99,12 +99,29 @@ Hinter diesem Verhältnis kann eine beliebig komplexe Funktion stehen, die das V
 Folgendes müssen wir für unser geändertes Bezugssystem ändern:
 * Die Führungsgröße wird zu $w = 0$.
 * Die Regelgröße $y$ berechnet sich zu `y = abstandlinks - abstandrechts`.
-* Erstellen Sie eine neue Funktion `int16_t mo(void)` in der Sie den neuen Regler implementieren. Hierzu müssen Sie zuerst einen Prototypen der Funktion in der Headerdatei myfunctions.h erstellen.
+* Erstellen Sie eine neue Funktion `int16_t mo(void)` in der Sie den neuen Regler implementieren. Hierzu müssen Sie zuerst einen Prototypen der Funktion in der Headerdatei myFunctions.h erstellen.
 * Testen Sie den neuen Regler, ob das Fahrzeug jetzt auch mittig der Fahrbahn fährt.
 
 # Führungsgröße ändern
-* Funktion mit beliebiger Führungsgröße
-* Funktion mit Konstanten
 
+Im vorangegangen Kapitel haben wir gezeigt, dass es möglich ist die Regelgröße $y$ zu ändern. Wir haben in dem Zuge unsere Führungsgröße $w$ auf den Wert 0 angepasst, da wir in der Mitte der Bahn vor hatten zu fahren. Was ist aber wenn wir etwas ab von der Mitte, ein wenig mehr rechts fahren wollen? Dann können wir das durch die Wahl einer anderen Führungsgröße $w$ angeben. In unseren Beispiel muss die Führungsgröße positiv werden. Wenn wir `10 cm` rechts der Mitte fahren wollen, dann muss `w = 10` gesetzt werden. Wenn wir `10 cm` links der Mitte fahren wollen, dann muss `w = -10` gesetzt werden. Hierzu wäre es hilfreich, wenn wir dies durch eine Parameterübergabe an die Regelfunktion übergeben könnten, dann müssten wir uns beim Erstellen der Funktion nicht entscheiden welche Spur wir fahren wollen. Hierzu passen wir unsere Funktion wie folgt an:
+```c
+uint16_t mo(uint8_t w)
+```
+Durch unsere Anpassung können wir unsere Wunschführungsgröße als Parameter übergeben. Damit das Konstrukt funktionsfähig ist müssen wir den Funktionsprototypen noch anpassen. Dies muss in der `myFunktions.h`-Datei geändert werden. Zusätzlich wollen wir die Funktion etwas übersichtlicher gestalten und die Regelparameter als Konstanten beziehungsweise variablen deklarieren:
+```c
+uint16_t mo(uint8_t w){
+const uint8_t Kpz = 1; // Zähler des Proportionalfaktors Kp
+const uint8_t Kpn = 8; // Nennenr des Proportionalfaktors Kp
+uint16_t y; // Regelgröße
+uint16_t u; // Stellgröße
+.
+.
+.
+return u;
+}
+```
+Passen Sie Ihre Funktion zur mittigen Orientierung `uint16_t mo(uint8_t w)' so an, dass die Führungsgröße als Parameter verarbeitet wird und die oben angegebenen Kostanten und variablen verwendet werden. Durch diese Herangehensweise ist es leichter Ihren Quellcode zu lesen. Im gegebenen Beispiel ist gleich ersichtlich, dass ein Proportionalfaktor von $\frac{1}{8}$ implementiert wurde, was im übrigen nicht der beste Proportionalfaktor für die gegebene Aufgabe ist.
 
+Passen Sie die beiden Funktionen `uint16_t ro(void)` und `uint16_t lo(void)` entsprechend der `uint16_t mo(uint8_t w)`-Funktion an. Wenn Sie alle Kapitel dieser Seite durchgearbeitet haben, dann sollten Sie drei Funktionen für rechtsorientiertes, linksorientiertes und mittigorientiertes Auslenken mit variabler Führungsgröße implementiert haben. Die implementierten Funktionen können Sie für die weitere Optimierung Ihres Fahrzeuges vorteilhaft einsetzen. Verschiedene Fahrsituationen können durch unterschiedliche Fahrorientierungen gelöst werden. 
 
