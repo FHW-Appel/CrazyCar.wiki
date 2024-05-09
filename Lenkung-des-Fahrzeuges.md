@@ -79,7 +79,13 @@ Sie können auch testweise die Spur ändern, indem Sie die Führungsgröße $w$ 
 Sie können aber auch eine Spur in Abhängigkeit von beiden Wandabständen wählen. Dies würde zu einer Änderung der Regelgröße führen.
 
 # Regelgröße ändern
-Bild Regelkreis
+
+flowchart LR
+    w --> diff((m))
+    diff -->|e| R[Regler]
+    R-->|u| RS[Regelstrecke]
+    RS --> y
+
 
 
 
