@@ -83,7 +83,7 @@ Sie können aber auch eine Spur in Abhängigkeit von beiden Wandabständen wähl
 In einen Regelkreis ist es möglich die Regelgröße $y$ zu ändern. Wir wollen uns nicht mehr nur an einer Wand orientieren sondern mittig der Bahn ausrichten. Hierzu könnten wir den Abstand zur linken und zur rechten Wand auslesen, zusammenaddieren und anschließend durch 2 teilen:
 $$d_m = (d_r + d_l) / 2$$
 Anschließend könnten wir den berechneten Wert für die Regelung verwenden. Einfacher ist es einen neuen Bezugspunkt zu wählen indem wir die Differenz beider Abstände berechnen:
-$$d_/Delta = d_r - d_l$$
+$$d_\Delta = d_r - d_l$$
 Dies kommt einer Änderung des Bezugssystems gleich. Für unseren Regelkreis hat die Änderung außerdem eine Auswirkung auf die Führungsgröße $w$. Unser Proportionalfaktor $K_p$ bleibt in unseren Fall unberührt. Dies ist nicht in jedem Fall gegeben, jedoch in diesem Fall.
 
 ![regler](https://github.com/Klabeuterman/CrazyCar/assets/167600959/9b23aaa5-960f-4aa4-8eb1-498c31c2f26b)
