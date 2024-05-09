@@ -82,7 +82,7 @@ Sie können aber auch eine Spur in Abhängigkeit von beiden Wandabständen wähl
 
 ```mermaid
 flowchart LR
-    w --> diff((+))
+    w --> diff((-))
     diff -->|e| R[Regler]
     R-->|u| RS[Regelstrecke]
     RS --> y
