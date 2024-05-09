@@ -84,8 +84,9 @@ In einen Regelkreis ist es möglich die Regelgröße $y$ zu ändern. Wir wollen 
 $$d_m = (d_r + d_l) / 2$$
 Anschließend könnten wir den berechneten Wert für die Regelung verwenden. Einfacher ist es einen neuen Bezugspunkt zu wählen indem wir die Differenz beider Abstände berechnen:
 $$d_\Delta = d_r - d_l$$
-Dies kommt einer Änderung des Bezugssystems gleich. Für unseren Regelkreis hat die Änderung außerdem eine Auswirkung auf die Führungsgröße $w$. Unser Proportionalfaktor $K_p$ bleibt in unseren Fall unberührt. Dies ist nicht in jedem Fall gegeben, jedoch in diesem Fall.
+Dies kommt einer Änderung des Bezugssystems gleich. Für unseren Regelkreis hat die Änderung außerdem eine Auswirkung auf die Führungsgröße $w$. Unser Proportionalfaktor $K_p$ bleibt in unseren Fall unberührt. Dies ist nicht in jedem Fall gegeben, jedoch in diesem Fall. Wir haben für unsere Spur die Mitte der Bahn gewählt, damit ist unsere Regelgröße in dem Moment an dem das Fahrzeug in der Mitte der Strecke fährt exakt 0, da in diesem Fall der Abstand zur rechten und zur linken Wand identisch ist. Kommt das Fahrzeug von der Mitte der Bahn ab, wird unser Regelgröße $y$ ungleich 0. Damit muss unsere Führungsgröße $w = 0$ gesetzt werden
 
+Wir schauen uns unseren Regelkreis noch mal genauer an. Dieses Mal in Form eines Blockschaltbildes:
 ![regler](https://github.com/Klabeuterman/CrazyCar/assets/167600959/9b23aaa5-960f-4aa4-8eb1-498c31c2f26b)
 
 
