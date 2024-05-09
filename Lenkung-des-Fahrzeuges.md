@@ -1,8 +1,8 @@
-Die Lenkung des Fahrzeuges ist die Kernaufgabe des Projektes. Eigentlich teilt sich die Aufgabe in zwei einfache Abschnitte auf. Auf gerader Stecke soll das Fahrzeug geradeaus fahren und in einer Kurve soll das Fahrzeug in die Richtung der Kurve einschlagen. So weit, so gut, so einfach. Doch gerade die auf dem ersten Blick leichte Aufgabe, das geradeausfahren entpuppt sich als die schwierige Teilaufgabe. Der Lenkeinschlag muss nur ein wenig falsch ausgerichtet sein und schon fährt das Fahrzeug nicht mehr geradeaus. Ein einfacher Lösungsansatz ist ab einem zu definierenden Versatz zur Fahrbahnmitte entgegen zu lenken. Diese Art der Regelung nennt man Zweipunktregelung.
+Die Lenkung des Fahrzeuges ist die Kernaufgabe des Projektes. Eigentlich teilt sich die Aufgabe in zwei einfache Abschnitte auf. Auf gerader Stecke soll das Fahrzeug geradeaus fahren und in einer Kurve soll das Fahrzeug in die Richtung der Kurve einschlagen. So weit, so gut, so einfach. Doch gerade die auf dem ersten Blick leichte Aufgabe, das geradeausfahren, entpuppt sich als die schwierige Teilaufgabe. Der Lenkeinschlag muss nur ein wenig falsch ausgerichtet sein und schon fährt das Fahrzeug nicht mehr geradeaus. Ein einfacher Lösungsansatz ist ab einem zu definierenden Versatz zur Fahrbahnmitte entgegen zu lenken. Diese Art der Regelung nennt man Zweipunktregelung.
 
 # Zweipunktregler
 
-Damit Ihr Fahrzeug innerhalb eines vorgegebenen Korridors geradeaus fährt, müssen sie zuerst festlegen innerhalb welcher Grenzen das Fahrzeug geradeaus fahren soll. Wir definieren hier einfach zwei Abstände von der rechten Wand: Das Fahrzeug soll in einem Korridor von `30 cm` und `60 cm` von der rechten Wand fahren. Den Regler können wir durch den folgenden Programmcode realisieren:
+Damit Ihr Fahrzeug innerhalb eines vorgegebenen Korridors geradeaus fährt, müssen sie zuerst festlegen, innerhalb welcher Grenzen das Fahrzeug geradeaus fahren soll. Wir definieren hier einfach zwei Abstände von der rechten Wand: Das Fahrzeug soll in einem Korridor von `30 cm` und `60 cm` von der rechten Wand fahren. Den Regler können wir durch den folgenden Programmcode realisieren:
 ```c
 fahr(18); // Fahrzeug langsam vorwärts fahren lassen
 
@@ -18,7 +18,7 @@ else { // Wenn sich das Fahrzeug innerhalb der Spur aufhält, tritt dieser Fall 
 ```
 Der angegebene Quellcode kann probehalber auf das Fahrzeug geladen werden, zum Beispiel in die `void fahren1(void)` der myFunctions.c Datei. Probieren Sie gerne verschiedene Korridore und Lenkeinschläge aus. Auf gerader Strecke sollte Ihr Fahrzeug jetzt schon mal im Zickzack-Kurs entlang einer geraden Strecke fahren können.
 
-Das Fahren im Zickzack-Kurs mutet nicht sonderlich ästhetisch an und ist auch nicht die kürzeste Stecke die ein Fahrzeug auf einer geraden Strecke zurück legen kann. Somit ist diese Lösung auch nicht die Lösung mit der das Fahrzeug besonders schnell durch den Parcours kommt. Wenn Sie selbst bereits im Besitz eines Führerscheins sind, dann werden Sie festgestellt haben, dass Sie auch nicht im Zickzack-Kurs durch die Straßen lenken. Vielmal lenken Sie nur minimal, wenn Sie nur leicht von der gewünschten Spur abgekommen sind und etwas mehr, wenn sie stärker von der gewünschten Spur abgekommen sind. Sie passen Ihren Lenkeinschlag proportional zur Abweichung von der gewünschten Spur an. Sie regeln Ihren Lenkeinschlag proportional. Ein solcher Regler wird Proportionalregler oder auch einfach P-Regler genannt.
+Das Fahren im Zickzack-Kurs mutet nicht sonderlich ästhetisch an und ist auch nicht die kürzeste Stecke die ein Fahrzeug auf einer geraden Strecke zurück legen kann. Somit ist diese Lösung auch nicht die Lösung mit der das Fahrzeug besonders schnell durch den Parcours kommt. Wenn Sie selbst bereits im Besitz eines Führerscheins sind, dann werden Sie festgestellt haben, dass Sie auch nicht im Zickzack-Kurs durch die Straßen lenken. Sie lenken nur minimal, wenn Sie nur leicht von der gewünschten Spur abgekommen sind und etwas mehr, wenn sie stärker von der gewünschten Spur abgekommen sind. Sie passen Ihren Lenkeinschlag proportional zur Abweichung von der gewünschten Spur an. Sie regeln Ihren Lenkeinschlag proportional. Ein solcher Regler wird Proportionalregler oder auch einfach P-Regler genannt.
 
 # Proportionalregler
 
@@ -37,7 +37,7 @@ int16_t e;
 ```
 Dies machen Sie am besten wie im oben genannten Beispiel direkt am Anfang der Funktion in der Sie den Regler implementieren.
 
-Fehlt nur noch die zweite Formel. Hier wird die eben berechnete Regelabweichung $e$ mit dem Proportionalfaktor $K_p$ multipliziert. Wenn dieser Faktor gleich $1$ ist, dann wird bei einer Abweichung von 1 cm ein Lenkeinschlag von `servo(1)` vorgenommen. Zur Erinnerung ein Lenkeinschlag von `servo(10)` entspricht ein Volleinschlag. Wenn der Proportionalfaktor $K_p$ gleich $2$ ist, dann wird bei einer Abweichung von 1 cm ein Lenkeinschlag von `servo(2)` vorgenommen. Wollen wir einen Lenkeinschlag erst bei einer Abweichung von 2 cm müssen wir einen Proportionalfaktor $K_p$ kleiner 1 wählen. Das könnten wir leicht realisieren, jedoch arbeitet der Mikrokontroller vorzugsweise mit ganzen Zahlen. Würden wir eine Multiplikation mit einer Kommazahl (Dezimalzahl) würden wir den Mikrokontroller mit einer aufwendigen Berechnung beauftragen. Hier gibt es eine elegantere Methode.
+Fehlt nur noch die zweite Formel. Hier wird die eben berechnete Regelabweichung $e$ mit dem Proportionalfaktor $K_p$ multipliziert. Wenn dieser Faktor gleich $1$ ist, dann wird bei einer Abweichung von 1 cm ein Lenkeinschlag von `servo(1)` vorgenommen. Zur Erinnerung ein Lenkeinschlag von `servo(10)` entspricht ein Volleinschlag. Wenn der Proportionalfaktor $K_p$ gleich $2$ ist, dann wird bei einer Abweichung von 1 cm ein Lenkeinschlag von `servo(2)` vorgenommen. Wollen wir einen Lenkeinschlag erst bei einer Abweichung von 2 cm, so müssen wir einen Proportionalfaktor $K_p$ kleiner 1 wählen. Das könnten wir leicht realisieren, jedoch arbeitet der Mikrokontroller vorzugsweise mit ganzen Zahlen. Würden wir eine Multiplikation mit einer Kommazahl (Dezimalzahl) wählen, würden wir den Mikrokontroller mit einer aufwendigen Berechnung beauftragen. Hier gibt es eine elegantere Methode.
 
 Um ein Proportionalfaktor $K_p$ kleiner 1 zu realisieren multiplizieren wir die Regelabweichung mit einem Bruch, der aus einem ganzzahligen Nenner und einem ganzzahligen Teiler besteht. Besonders einfach tut sich der Mikrokontroller wenn wir als Teiler ganzzahlige vielfache von 2 verwenden: 
 ```c
@@ -57,7 +57,7 @@ Sie müssen die Berechnung nicht in einer weiteren Variable u speichern. Sie kö
 ```c
 return e * 1 / 4;
 ```
-An dieser Stelle müssen wir noch zu dem Vorzeichen des Proportionalfaktors $K_p$ ein Einwand einbringen. Es ist so, dass positive Zahlen einem Lenkeinschlag nach Rechts zugeordnet sind und negative Zahlen einem Lenkeinschlag nach links. Würden wir in unserem Fall rechts unserer Wunschspur fahren dann wäre die Regelabweichung nach unserer Formel
+An dieser Stelle müssen wir noch zu dem Vorzeichen des Proportionalfaktors $K_p$ ein Einwand einbringen. Es ist so, dass positive Zahlen einem Lenkeinschlag nach Rechts zugeordnet sind und negative Zahlen einem Lenkeinschlag nach links. Würden wir in unserem Fall rechts unserer Wunschspur fahren, dann wäre die Regelabweichung nach unserer Formel
 $$e = w - y$$
 positiv. Wir müssen aber nach links lenken um wieder in die Spur zu kommen. Daher müssen wir das Vorzeichen drehen. Das erledigen wir wie folgt:
 ```c
