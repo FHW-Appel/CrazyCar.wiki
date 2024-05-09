@@ -80,18 +80,13 @@ Sie können aber auch eine Spur in Abhängigkeit von beiden Wandabständen wähl
 
 # Regelgröße ändern
 
----
-title: Node
----
-flowchart LR
-    id
-
+```mermaid
 flowchart LR
     w --> diff((m))
     diff -->|e| R[Regler]
     R-->|u| RS[Regelstrecke]
     RS --> y
-
+```
 
 
 
