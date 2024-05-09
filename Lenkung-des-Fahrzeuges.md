@@ -88,6 +88,13 @@ Dies kommt einer Änderung des Bezugssystems gleich. Für unseren Regelkreis hat
 
 Wir schauen uns unseren Regelkreis noch mal genauer an. Dieses Mal in Form eines Blockschaltbildes:
 ![regler](https://github.com/Klabeuterman/CrazyCar/assets/167600959/9b23aaa5-960f-4aa4-8eb1-498c31c2f26b)
+Unsere beiden Formeln
+$$e = w - y$$
+und
+$$u = e \cdot K_p$$
+finden sich links im Blockdiagramm wieder. Neu im Blockdiagramm ist die _Regelstrecke_ und die _Störgröße_ $d$. Die Regelstrecke modelliert die Übersetzung der Stellgröße in die Regelgröße. Sozusagen das Verhalten des Fahrzeuges auf die Stellgröße $u$ und damit auf die Regelgröße $y$. Die Regelstrecke ist das Verhältnis von
+$$\frac{y}{u}$$.
+Hinter diesem Verhältnis kann eine beliebig komplexe Funktion stehen, die das Verhalten des Fahrzeuges beschreibt. Das Gute ist, dass wir in diesem Projekt diese Funktion nicht auflösen müssen. Wir haben uns im letzten Kapitel einem guten Regelkreis genähert indem wir den den Proportionalfaktor $K_p$ iterativ angepasst haben.  
 
 
 
