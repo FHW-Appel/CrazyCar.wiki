@@ -1,6 +1,6 @@
 ```mermaid
 flowchart LR
-    -->|w| diff(( -))
+    test() -->|w| diff(( -))
     diff -->|e| R[Regler]
     R-->|u| RS[Regelstrecke]
     RS --> y
