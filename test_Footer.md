@@ -8,4 +8,5 @@ flowchart LR
 ```
 
 
-![regler](https://github.com/Klabeuterman/CrazyCar/assets/167600959/9bacc5c3-c618-49bc-a909-9e17d4e43d68)
+
+![regler](https://github.com/Klabeuterman/CrazyCar/assets/167600959/7d1d2832-b3f9-4434-9484-670490295c58)
