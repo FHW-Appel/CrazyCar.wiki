@@ -80,14 +80,8 @@ Sie können aber auch eine Spur in Abhängigkeit von beiden Wandabständen wähl
 
 # Regelgröße ändern
 
-```mermaid
-flowchart LR
-    w --> diff(( -))
-    diff -->|e| R[Regler]
-    R-->|u| RS[Regelstrecke]
-    RS --> y
-    y --> diff
-```
+![regler](https://github.com/Klabeuterman/CrazyCar/assets/167600959/9b23aaa5-960f-4aa4-8eb1-498c31c2f26b)
+
 
 
 
