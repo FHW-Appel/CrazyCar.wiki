@@ -83,7 +83,7 @@ Sie können aber auch eine Spur in Abhängigkeit von beiden Wandabständen wähl
 In einen Regelkreis ist es möglich die Regelgröße $y$ zu ändern. Wir wollen uns nicht mehr nur an einer Wand orientieren sondern mittig der Bahn ausrichten. Hierzu könnten wir den Abstand zur linken und zur rechten Wand auslesen, zusammenaddieren und anschließend durch 2 teilen:
 $$d_m = (d_r + d_l) / 2$$
 Anschließend könnten wir den berechneten Wert für die Regelung verwenden. Einfacher ist es einen neuen Bezugspunkt zu wählen indem wir die Differenz beider Abstände berechnen:
-$$d_\Delta = d_r - d_l$$
+$$d_\Delta = d_l - d_r$$
 Dies kommt einer Änderung des Bezugssystems gleich. Für unseren Regelkreis hat die Änderung außerdem eine Auswirkung auf die Führungsgröße $w$. Unser Proportionalfaktor $K_p$ bleibt in unseren Fall unberührt. Dies ist nicht in jedem Fall gegeben, jedoch in diesem Fall. Wir haben für unsere Spur die Mitte der Bahn gewählt, damit ist unsere Regelgröße in dem Moment an dem das Fahrzeug in der Mitte der Strecke fährt exakt 0, da in diesem Fall der Abstand zur rechten und zur linken Wand identisch ist. Kommt das Fahrzeug von der Mitte der Bahn ab, wird unser Regelgröße $y$ ungleich 0. Damit muss unsere Führungsgröße $w = 0$ gesetzt werden
 
 Wir schauen uns unseren Regelkreis noch mal genauer an. Dieses Mal in Form eines Blockschaltbildes:
@@ -92,10 +92,19 @@ Unsere beiden Formeln
 $$e = w - y$$
 und
 $$u = e \cdot K_p$$
-finden sich links im Blockdiagramm wieder. Neu im Blockdiagramm ist die _Regelstrecke_ und die _Störgröße_ $d$. Die Regelstrecke modelliert die Übersetzung der Stellgröße in die Regelgröße. Sozusagen das Verhalten des Fahrzeuges auf die Stellgröße $u$ und damit auf die Regelgröße $y$. Die Regelstrecke ist das Verhältnis von
-$$\frac{y}{u}$$.
-Hinter diesem Verhältnis kann eine beliebig komplexe Funktion stehen, die das Verhalten des Fahrzeuges beschreibt. Das Gute ist, dass wir in diesem Projekt diese Funktion nicht auflösen müssen. Wir haben uns im letzten Kapitel einem guten Regelkreis genähert indem wir den den Proportionalfaktor $K_p$ iterativ angepasst haben.  
+finden sich links im Blockdiagramm wieder. Neu im Blockdiagramm ist die _Regelstrecke_ und die _Störgröße_ $d$. Die Störgröße $d$ modelliert Störungen die auf die Regelstrecke wirken. Die Regelstrecke modelliert die Übersetzung der Stellgröße in die Regelgröße. Sozusagen das Verhalten des Fahrzeuges auf die Stellgröße $u$ und damit auf die Regelgröße $y$. Die Regelstrecke ist das Verhältnis von
+$$\frac{y}{u}.$$
+Hinter diesem Verhältnis kann eine beliebig komplexe Funktion stehen, die das Verhalten des Fahrzeuges beschreibt. Das Gute ist, dass wir in diesem Projekt diese Funktion nicht auflösen müssen. Wir haben uns im letzten Kapitel einem guten Regelkreis genähert indem wir den den Proportionalfaktor $K_p$ iterativ angepasst haben.
 
+Folgendes müssen wir für unser geändertes Bezugssystem ändern:
+* Die Führungsgröße wird zu $w = 0$.
+* Die Regelgröße $y$ berechnet sich zu `y = abstandlinks - abstandrechts`.
+* Erstellen Sie eine neue Funktion `int16_t mo(void)` in der Sie den neuen Regler implementieren. Hierzu müssen Sie zuerst einen Prototypen der Funktion in der Headerdatei myfunctions.h erstellen.
+* Testen Sie den neuen Regler, ob das Fahrzeug jetzt auch mittig der Fahrbahn fährt.
+
+# Führungsgröße ändern
+* Funktion mit beliebiger Führungsgröße
+* Funktion mit Konstanten
 
 
 
