@@ -121,7 +121,7 @@ uint16_t u; // Stellgröße
 return u;
 }
 ```
-Passen Sie Ihre Funktion zur mittigen Orientierung `uint16_t mo(uint8_t w)' so an, dass die Führungsgröße als Parameter verarbeitet wird und die oben angegebenen Kostanten und Variablen verwendet werden. Durch diesen Codierungsstil ist es leichter Ihren Quellcode zu lesen und verstehen. Im gegebenen Beispiel ist gleich ersichtlich, dass ein Proportionalfaktor von $\frac{1}{8}$ implementiert wurde, was im übrigen nicht der beste Proportionalfaktor für die gegebene Aufgabe ist.
+Passen Sie Ihre Funktion zur mittigen Orientierung `uint16_t mo(uint8_t w)` so an, dass die Führungsgröße als Parameter verarbeitet wird und die oben angegebenen Kostanten und Variablen verwendet werden. Durch diesen Codierungsstil ist es leichter Ihren Quellcode zu lesen und verstehen. Im gegebenen Beispiel ist gleich ersichtlich, dass ein Proportionalfaktor von $\frac{1}{8}$ implementiert wurde, was im übrigen nicht der beste Proportionalfaktor für die gegebene Aufgabe ist.
 
 Passen Sie die beiden Funktionen `uint16_t ro(void)` und `uint16_t lo(void)` entsprechend der `uint16_t mo(uint8_t w)`-Funktion an. Wenn Sie alle Kapitel dieser Seite durchgearbeitet haben, dann sollten Sie drei Funktionen für rechtsorientiertes, linksorientiertes und mittigorientiertes Auslenken mit variabler Führungsgröße implementiert haben. Die implementierten Funktionen können Sie für die weitere Optimierung Ihres Fahrzeuges vorteilhaft einsetzen. Verschiedene Fahrsituationen können durch unterschiedliche Fahrorientierungen gelöst werden. 
 
