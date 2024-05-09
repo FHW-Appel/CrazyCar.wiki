@@ -86,7 +86,7 @@ flowchart LR
     diff -->|e| R[Regler]
     R-->|u| RS[Regelstrecke]
     RS --> y
-    diff <-- y
+    y --> diff
 ```
 
 
