@@ -94,7 +94,7 @@ und
 $$u = e \cdot K_p$$
 finden sich links im Blockdiagramm wieder. Neu im Blockdiagramm ist die _Regelstrecke_ und die _Störgröße_ $d$. Die Störgröße $d$ modelliert Störungen die auf die Regelstrecke wirken. Die Regelstrecke modelliert die Übersetzung der Stellgröße in die Regelgröße. Sozusagen das Verhalten des Fahrzeuges auf die Stellgröße $u$ und damit auf die Regelgröße $y$. Die Regelstrecke ist das Verhältnis von
 $$\frac{y}{u}.$$
-Hinter diesem Verhältnis kann eine beliebig komplexe Funktion stehen, die das Verhalten des Fahrzeuges beschreibt. Das Gute ist, dass wir in diesem Projekt diese Funktion nicht auflösen müssen. Wir haben uns im letzten Kapitel einem guten Regelkreis genähert indem wir den den Proportionalfaktor $K_p$ iterativ angepasst haben.
+Hinter diesem Verhältnis kann eine beliebig komplexe Funktion stehen, die das Verhalten des Fahrzeuges beschreibt. Das Gute ist, dass wir in diesem Projekt diese Funktion nicht auflösen müssen. Wir haben uns im letzten Kapitel einem guten Regelkreis genähert indem wir den Proportionalfaktor $K_p$ iterativ angepasst haben.
 
 Folgendes müssen wir für unser geändertes Bezugssystem ändern:
 * Die Führungsgröße wird zu $w = 0$.
