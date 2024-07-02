@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="150mm"
+   height="50mm"
+   viewBox="0 0 150 50"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.3.2 (091e20e, 2023-11-25, custom)"
+   sodipodi:docname="okada1.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="4.1798821"
+     inkscape:cx="279.19448"
+     inkscape:cy="86.246451"
+     inkscape:window-width="2560"
+     inkscape:window-height="1369"
+     inkscape:window-x="-8"
+     inkscape:window-y="1016"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1">
+    <inkscape:path-effect
+       effect="fillet_chamfer"
+       id="path-effect2"
+       is_visible="true"
+       lpeversion="1"
+       nodesatellites_param="F,0,0,1,0,3,0,1 @ F,0,0,1,0,3,0,1 @ F,0,0,1,0,3,0,1 @ F,0,0,1,0,3,0,1"
+       radius="3"
+       unit="mm"
+       method="auto"
+       mode="F"
+       chamfer_steps="1"
+       flexible="false"
+       use_knot_distance="true"
+       apply_no_radius="true"
+       apply_with_radius="true"
+       only_selected="false"
+       hide_knots="false" />
+  </defs>
+  <g
+     inkscape:label="Ebene 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <path
+       style="fill:#f2f2f2;stroke:none;stroke-width:0.239945"
+       id="rect2-7"
+       width="148.88223"
+       height="31.15251"
+       x="0.91140604"
+       y="0.91140604"
+       inkscape:path-effect="#path-effect2"
+       sodipodi:type="rect"
+       d="m 3.911406,0.91140604 142.882234,0 a 3,3 45 0 1 3,2.99999996 v 25.15251 a 3,3 135 0 1 -3,3 H 3.911406 a 3,3 45 0 1 -2.99999996,-3 V 3.911406 A 3,3 135 0 1 3.911406,0.91140604 Z"
+       transform="matrix(1,0,0,1.5632179,-0.25141631,-0.60126507)" />
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-dasharray:none"
+       id="rect1"
+       width="29.5"
+       height="6.5"
+       x="5.2500005"
+       y="10.25" />
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:0.500001;stroke-dasharray:none"
+       id="rect1-7"
+       width="29.5"
+       height="22.499998"
+       x="5.2500005"
+       y="17.25" />
+    <path
+       style="fill:#f2f2f2;stroke:#f2f2f2;stroke-width:0.499999;stroke-dasharray:none"
+       d="m 34.749999,11.272 v 4.272698"
+       id="path2" />
+    <path
+       style="fill:#f2f2f2;stroke:#f2f2f2;stroke-width:0.499999;stroke-dasharray:none"
+       d="m 34.749999,20 v 4.272698"
+       id="path2-0" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-width:0.499999;stroke-dasharray:none"
+       d="M 57.805296,4.4209075 V 40.058374"
+       id="path3" />
+    <rect
+       style="fill:#f2f2f2;stroke:#000000;stroke-width:0.499999"
+       id="rect2"
+       width="4.500001"
+       height="3.500001"
+       x="7.2499995"
+       y="11.749999" />
+    <path
+       style="fill:#f2f2f2;stroke:#000000;stroke-width:0.499998"
+       id="path4"
+       sodipodi:type="arc"
+       sodipodi:cx="11.443"
+       sodipodi:cy="13.499999"
+       sodipodi:rx="2.7500007"
+       sodipodi:ry="1.7500005"
+       sodipodi:start="4.712389"
+       sodipodi:end="1.5707963"
+       sodipodi:arc-type="arc"
+       d="m 11.443,11.749999 a 2.7500007,1.7500005 0 0 1 2.750001,1.75 A 2.7500007,1.7500005 0 0 1 11.443,15.25"
+       sodipodi:open="true" />
+    <path
+       style="fill:#f2f2f2;stroke:#000000;stroke-width:0.499999"
+       d="M 7.2499995,18.843672 V 37.463547"
+       id="path5" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.3;stroke-dasharray:0.3, 0.3;stroke-dashoffset:0"
+       d="m 14.210197,13.504203 h 43.233678 v 0.193994"
+       id="path6" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.3;stroke-dasharray:0.3, 0.3;stroke-dashoffset:0"
+       d="M 57.720071,13.600406 7.4519177,31.953968"
+       id="path7" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.3;stroke-dasharray:0.3, 0.3;stroke-dashoffset:0"
+       d="M 57.678698,13.530211 54.482087,12.232576"
+       id="path8" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.3;stroke-dasharray:0.3, 0.3;stroke-dashoffset:0"
+       d="M 57.7273,13.525877 55.705886,10.817702"
+       id="path9" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.3;stroke-dasharray:0.3, 0.3;stroke-dashoffset:0"
+       d="m 57.868158,13.540507 -1.945581,1.878384"
+       id="path10" />
+    <text
+       xml:space="preserve"
+       style="font-size:6.35px;font-family:Calibri;-inkscape-font-specification:Calibri;fill:#000000;stroke:none;stroke-width:0.3;stroke-dasharray:none;stroke-dashoffset:0"
+       x="4.4666991"
+       y="6.1400256"
+       id="text10"><tspan
+         sodipodi:role="line"
+         id="tspan10"
+         style="fill:#000000;stroke:none;stroke-width:0.3;stroke-dasharray:none"
+         x="4.4666991"
+         y="6.1400256">Infrarotquelle</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:6.35px;font-family:Calibri;-inkscape-font-specification:Calibri;fill:#000000;stroke:none;stroke-width:0.3;stroke-dasharray:none;stroke-dashoffset:0"
+       x="4.4666991"
+       y="46.319115"
+       id="text11"><tspan
+         sodipodi:role="line"
+         id="tspan11"
+         style="stroke-width:0.3"
+         x="4.4666991"
+         y="46.319115">Positions Sensitiver Detektor</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:6.35px;font-family:Calibri;-inkscape-font-specification:Calibri;fill:#000000;stroke:none;stroke-width:0.3;stroke-dasharray:none;stroke-dashoffset:0"
+       x="60.591682"
+       y="12.153452"
+       id="text12"><tspan
+         sodipodi:role="line"
+         id="tspan12"
+         style="stroke-width:0.3"
+         x="60.591682"
+         y="12.153452">Diffuse Reflexion</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:6.35px;font-family:Calibri;-inkscape-font-specification:Calibri;fill:#000000;stroke:none;stroke-width:0.3;stroke-dasharray:none;stroke-dashoffset:0"
+       x="60.591682"
+       y="25.826086"
+       id="text13"><tspan
+         sodipodi:role="line"
+         id="tspan13"
+         style="stroke-width:0.3"
+         x="60.591682"
+         y="25.826086">Hindernis</tspan></text>
+    <path
+       style="fill:#000000;stroke:#000000;stroke-width:0.2;stroke-dasharray:none;stroke-dashoffset:0"
+       d="M 8.3554984,6.8679665 9.3682861,13.16624"
+       id="path13" />
+    <path
+       style="fill:#000000;stroke:#000000;stroke-width:0.2;stroke-dasharray:none;stroke-dashoffset:0"
+       d="m 7.3110613,37.030051 2.1838234,5.317135"
+       id="path14" />
+    <path
+       style="fill:#000000;stroke:#000000;stroke-width:0.2;stroke-dasharray:none;stroke-dashoffset:0"
+       d="m 57.710347,24.306905 2.880114,-0.316496"
+       id="path15" />
+    <path
+       style="fill:#000000;stroke:#000000;stroke-width:0.2;stroke-dasharray:none;stroke-dashoffset:0"
+       d="m 57.741997,13.514386 2.405369,-2.721867"
+       id="path16" />
+  </g>
+</svg>
