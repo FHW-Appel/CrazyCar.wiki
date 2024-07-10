@@ -1,4 +1,6 @@
-Willkommen auf dem Crazy Car Wiki. Auf diesem Wiki werden alle Schritte erklärt, die zur Realisierung des Projektes nötig sind. Das Wiki befindet sich noch im Aufbau und ist noch nicht vollständig, Wir erweitern das Wiki Schritt für Schritt.
+## Willkommen auf dem Crazy Car Wiki. 
+
+Viele Schritte bzw. Aufgaben sind nötig, um das Projekt erfolgreich durchzuführen. Hierzu haben wir über die letzten 20 Jahre detaillierte Arbeitsblätter erarbeitet. In dieses Wiki wurden bereits Teile der Arbeitsblätter überführt.  
 
 - __Tools__
   - [[Terminal Kommandos]]
