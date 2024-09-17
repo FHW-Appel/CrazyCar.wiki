@@ -1,20 +1,29 @@
 <!--Regelwerk -->
 
-Auf dieser Seite ist das Regelwerk zum Crazy Car Race aufgeführt. Das Crazy Car Race ermittelt die Siegerteams in vier verschiedenen Kategorien.
-* Zeitrennen
-* K.O.-Rennen
-* Crazy Race
-* Style Contest
+# Regelwerk zum Crazy Car Race
 
-In der Kategorie **Zeitrennen** belegt jedes Team mit seinem Fahrzeug die Rennbahn alleine und versucht, den Parcours möglichst schnell zu durchfahren.
+Willkommen zum Crazy Car Race! Hier findet ihr das Regelwerk für die Teilnahme. Es gibt vier Kategorien, in denen Siegerteams ermittelt werden:
 
-In der Kategorie **K.O.-Rennen** treten nacheinander alle Fahrzeuge gegeneinander an. Die Verlierer aus den Rennen scheiden aus. Die Gewinner treten in der nächsten Runde gegeneinander an. Dies wird fortgesetzt, bis ein Gewinnerteam ermittelt wurde.
+1. Zeitrennen
+2. K.O.-Rennen
+3. Crazy Race
+4. Style Contest
 
-In der Kategorie **Crazy Race** werden alle Fahrzeuge gleichzeitig auf die Rennbahn gesetzt. Das Fahrzeug, welches als erstes zwei Runden absolviert, gewinnt das Rennen.
+## Kategorien
 
-In der Kategorie **Style Contest** wird das schönste Fahrzeug ausgezeichnet.
+### Zeitrennen
+Jedes Team fährt mit seinem Fahrzeug die Rennbahn alleine und versucht, den Parcours möglichst schnell zu durchfahren.
 
-Zu gewinnen gibt es Ruhm und Ehre, einen sicheren Platz in der Hall of Fame sowie einen Becher aus Altmetall (wahlweise auch aus Plastik).
+### K.O.-Rennen
+Fahrzeuge treten nacheinander gegeneinander an. Verlierer scheiden aus, Gewinner treten in der nächsten Runde an. Dies wird fortgesetzt, bis ein Gewinnerteam ermittelt wurde.
+
+### Crazy Race
+Alle Fahrzeuge starten gleichzeitig. Das Fahrzeug, das als erstes zwei Runden absolviert, gewinnt.
+
+### Style Contest
+Das schönste Fahrzeug wird ausgezeichnet.
+
+**Zu gewinnen gibt es Ruhm und Ehre, einen Platz in der Hall of Fame sowie einen Becher aus Altmetall (wahlweise aus Plastik).**
 
 ## § 1 - Das Fahrzeug
 
@@ -26,7 +35,7 @@ Zu gewinnen gibt es Ruhm und Ehre, einen sicheren Platz in der Hall of Fame sowi
 
 (4) Verbrennungsmotoren und Lithium-Ionen-Akkus sind nicht gestattet.
 
-(5) Es ist keinerlei Kommunikation via WLAN, Bluetooth oder Ähnlichem mit dem Fahrzeug während des Rennens zugelassen. Zur Optimierung des Fahrzeugverhaltens oder für Testzwecke kann eine kontaktlose Kommunikation implementiert werden. Eine solche Kommunikationsschnittstelle muss für das Rennen demontiert werden.
+(5) Kommunikation via WLAN, Bluetooth oder Ähnlichem ist während des Rennens nicht zugelassen. Für Testzwecke kann eine kontaktlose Kommunikation implementiert werden, die jedoch für das Rennen demontiert werden muss.
 
 (6) Ein Notausschalter zum Deaktivieren der Aktoren ist obligatorisch. Der Schalter soll von außen erreichbar sein, ohne dass es nötig ist, die Verkleidung des Fahrzeugs zu demontieren.
 
@@ -36,7 +45,7 @@ Zu gewinnen gibt es Ruhm und Ehre, einen sicheren Platz in der Hall of Fame sowi
 
 (1) Im Zeitrennen gewinnt das Fahrzeug, das die schnellste Rundenzeit im Parcours fährt.
 
-(2) Jede Teilnehmergruppe kann die Strecke mit ihrem Fahrzeug alleine für mindestens $3$ Minuten belegen. Die schnellste Runde, die innerhalb dieser $3$ Minuten gefahren wird, wird gewertet.
+(2) Jede Teilnehmergruppe hat mindestens 3 Minuten, um die Strecke alleine zu belegen. Die schnellste Runde innerhalb dieser Zeit wird gewertet.
 
 (3) Handeingriffe der Teammitglieder sind im Zeitrennen zulässig. Hierzu darf das Fahrzeug jedoch ausschließlich auf die Startlinie zurückgesetzt werden.
 
@@ -50,7 +59,7 @@ Im K.O.-Rennen kommt es neben Geschwindigkeit auf ein renitentes Fahrverhalten a
 
 (1) Im K.O.-Rennen fahren immer zwei Fahrzeuge gleichzeitig gegeneinander. Die Paarung erfolgt entsprechend der Rundenzeit aus dem Zeitrennen. Das schnellste Fahrzeug fährt gegen das langsamste Fahrzeug. Das zweitschnellste Fahrzeug fährt gegen das zweitlangsamste Fahrzeug usw.
 
-(2) Das Fahrzeug, welches als erstes zwei Runden in der vorgegebenen Richtung fährt, gewinnt das Rennen.
+(2) Das Fahrzeug, das als erstes zwei Runden in der vorgegebenen Richtung fährt, gewinnt.
 
 (3) Das im Zeitrennen besser platzierte Fahrzeug wählt die Startseite.
 
@@ -80,7 +89,7 @@ Im K.O.-Rennen kommt es neben Geschwindigkeit auf ein renitentes Fahrverhalten a
 
 (1) Bewertung des schönsten Fahrzeugs.
 
-(2) Die Bewertung findet durch eine Jury statt. Hierzu werden die Fahrzeuge begutachtet und die Poster der Fahrzeuge gesichtet.
+(2) Eine Jury begutachtet die Fahrzeuge und deren Poster.
 
 ## § 6 - Allgemeine Regeln
 
