@@ -1,12 +1,10 @@
 <!-- Vorschlag schulinternes Fachcurriculum -->
 
 Der folgende Vorschlag für ein schulinternes Fachcurriculum basiert auf den
-* Fachanforderungen Informatik,
+* Fachanforderungen Informatik und den,
 * Leitfaden zu den Fachanforderungen Informatik,
-* Fachanforderungen Technik und
-* Leitfaden zu den Fachanforderungen Technik,
 
-die vom Ministerium für Bildung, Wissenschaft und Kultur des Landes Schleswig-Holstein herausgegeben werden.
+die vom Ministerium für Bildung, Wissenschaft und Kultur des Landes Schleswig-Holstein herausgegeben werden. Das folgende vorgeschlagene schulinternes Fachcurriculum könnte somit sowohl innerhalb des Informatikunterrichts als auch innerhalb eines Profilseminars aufgenommen werden.  
 
 # Schulinternes Fachcurriculum für das Ganzjahresprojekt: Umbau eines ferngesteuerten Modellautos zu einem autonomen Modellauto
 
