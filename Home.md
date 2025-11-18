@@ -7,6 +7,7 @@ Viele Schritte bzw. Aufgaben sind nötig, um das Projekt erfolgreich durchzufüh
 - __Inbetriebnahme und Konfiguration__
   - [[Fahrzeugkonfiguration]]
 - __Programmierung__
+  - [[Crashkurs C Programmierung]]
   - [[Sensordaten aufbereiten]]
   - [[Lenkung des Fahrzeuges]]
   - [[Programmiertipps]]
