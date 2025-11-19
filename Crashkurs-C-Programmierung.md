@@ -134,8 +134,12 @@ uint8_t wert = 10;   // Deklaration und Initialisierung in einer Zeile
 Mikrocontroller verwenden oft spezielle Datentypen, die genau angeben, wie viele Bits eine Zahl belegt und ob sie Vorzeichen haben kann:
 - `uint8_t`: Ganze Zahl, 8 Bit, **u**nsigned (kein Minus), Werte von 0 bis 255
 - `int8_t`: Ganze Zahl, 8 Bit, mit Vorzeichen, Werte von -128 bis 127
-- `uint16_t`: Ganze Zahl, 16 Bit, unsigned, Werte von 0 bis 65535
-- `int16_t`: Ganze Zahl, 16 Bit, mit Vorzeichen, Werte von -32768 bis 32767
+- `uint16_t`: Ganze Zahl, 16 Bit, unsigned, Werte von 0 bis 65 535
+- `int16_t`: Ganze Zahl, 16 Bit, mit Vorzeichen, Werte von -32 768 bis 32 767
+- `uint32_t`: Ganze Zahl, 32 Bit, unsigned (kein Vorzeichen), Werte von 0 bis 4 294 967 295  
+- `int32_t`: Ganze Zahl, 32 Bit, mit Vorzeichen, Werte von -2 147 483 648 bis 2 147 483 647
+
+
 
 Der Typ `void` steht für "kein Wert". Er wird zum Beispiel bei Funktionen verwendet, die keinen Wert zurückgeben.
 
@@ -259,21 +263,144 @@ if ((messwertV > 200 && messwertL > 200) || messwertR > 100) {
 
 > 📋 **Übung**
 > - Implementiere eine Funktion, die folgende Regeln umsetzt:
->   1. Schalte alle LEDs an, wenn vorne, links und rechts sehr nah ist (Wert ist größer 800).
+>   - Schalte alle LEDs an, wenn vorne, links und rechts sehr nah ist (Wert ist größer 800).
 > - Teste die Funktion am Fahrzeug über das Terminal (mit `log`/`log++`) und passe ggf. die Schwellwerte an.
 > - Kommentiere nach dem Test den Aufruf `uebung5()` in CrazyCarMain.c aus, damit spätere Programme nicht gestört werden.
 
 # Entscheidungen II
-<!--  -->
+Verschachtelte Entscheidungen (nested if) und if/else-Ketten steuern den Programmfluss, wenn mehrere Bedingungen geprüft werden müssen. Wichtig ist zu verstehen, dass die Reihenfolge der Bedingungen die Priorität bestimmt: die erste erfüllte Bedingung blockiert die weiteren else-if-Zweige.
 
-# Wiederholungen
-<!--  -->
+## if / else if / else (Prioritäten)
+Eine if / else if / else-Kette wird von oben nach unten ausgewertet. Sobald eine Bedingung wahr ist, wird der dazugehörige Block ausgeführt und die Kette beendet — nachfolgende else-if-Zweige werden übersprungen.
+
+Beispiel (Prioritätskette):
+```c
+void statusAuswertung(int wert) {
+    if (wert > 800) {
+        // höchste Priorität
+    } else if (wert > 500) {
+        // nur wenn wert <= 800
+    } else if (wert > 200) {
+        // nur wenn wert <= 500
+    } else {
+        // alle anderen Fälle
+    }
+}
+```
+Tipp: Verwende diese Struktur, wenn Fälle sich gegenseitig ausschließen sollen (mutually exclusive).
+
+## Verschachtelte if (Nested if)
+Verschachtelung wird verwendet, wenn nach dem Eintreten einer Bedingung weitere, feinere Prüfungen nötig sind. Nested ifs sind sinnvoll bei hierarchischen Entscheidungen.
+
+Beispiel (hierarchische Prüfung):
+```c
+void steuerung(int vorne, int links) {
+    if (messwertV > 800) {
+        // vorne sehr nah -> sofort reagieren
+        if (messwertL > 800) {
+            // zusätzlich links sehr nah -> besondere Aktion
+        } else {
+            // vorne nah, links nicht so nah
+        }
+    } else {
+        // vorne nicht so nah -> andere Logik
+    }
+}
+```
+# Wiederholungen (Schleifen)
+Wiederholungen (Schleifen) erlauben, dass ein Codeblock mehrfach ausgeführt wird, solange eine Bedingung erfüllt ist oder für eine feste Anzahl von Durchläufen. Sie sind nützlich für Zähler, Abfragen in Dauerschleifen oder wiederholte Messungen.
+
+## Schleifen Varianten
+**while:** prüft vor jedem Durchlauf die Bedingung
+```c
+while (bedingung) {
+        // wiederhole solange bedingung wahr ist
+}
+```
+**for:** feste Anzahl von Durchläufen oder Zähler-Schleife
+```c
+for (uint32_t i = 0; i < 10; i++) {
+        // wird 10-mal ausgeführt
+}
+```
+**do-while:** führt den Block mindestens einmal aus, dann wird Bedingung geprüft
+```c
+do {
+        // mindestens einmal ausführen
+} while (bedingung);
+```
+
+> 📋 **Übung**
+> Schreibe eine Schleife, die hochzählt, bei einem bestimmten Zählerwert eine LED einschaltet, weiterzählt und bei einem höheren Zählerwert die LED wieder ausschaltet. Finde durch Ausprobieren heraus, wie hoch gezählt werden muss, damit das Blinken mit bloßem Auge erkennbar ist.
+> 
+> - Passe die Werte an, bis das Blinken sichtbar wird (kleiner = schneller, größer = langsamer).
+> - Achtung: Zeitverzögerungen mit Schleifenz zu realisieren belasten die CPU stark; für präzisere Zeitsteuerung kann später eine Timerschnittstellen verwendet werden.
+> 
+> Zum Abschluss solltest du den Aufruf der Übungsfunktion in der Datei `CrazyCarMain.c` auskommentieren:
+```c
+// uebung6();
+```
 
 # Funktionen und Übergabeparameter
-<!--  -->
 
-# Variablen II
-<!--  -->
+Funktionen sind benannte Programmteile, die eine Aufgabe übernehmen. Sie machen den Code übersichtlicher und wiederverwendbar.
+
+Funktionen sind wie folgt aufgebaut:
+- Name: Der Bezeichner der Funktion. Über den Namen wird eine Funktion aufgerufen.
+- Rückgabewert: Git an, welcher Typ von Wert zurückgegeben wird (z. B. `int8_t`, `void`).
+- Parameter: Werte, die man der Funktion beim Aufruf mitzgeben kann.
+- Funktionskörper: Dies ist der Kern der Funktion, der die schrittweise Ausführung der Aufgabe beschreibt.
+
+Im folgenden Beispiel
+```c
+int16_t add(int8_t a, int8_t b) { 
+    return a + b;
+}
+```
+- Name: `add`
+- Rückgabewert: vom Typ `int16_t`
+- Parameter: a und b vom Typ `int8_t`
+- Funktionskörper: Hier werden die beiden Werta a und b addiert und zurückgegeben. 
+
+Üblicherweise sollte zu jeder Funktion ein Prototyp erstellt werden. Ein Prototyp entspricht der Funktion ohne Funktionskörper und wird mit einem Semikolon abgeschlossen. Der Prototyp sollte am Anfang einer Datei stehen, damit folgend die Funktion bekannt ist.
+```c
+int8_t add(int8_t a, int8_t b); // Prototyp
+
+// ganz 
+// viel
+// anderer 
+// Code
+
+int8_t add(int8_t a, int8_t b) { // Ausgeschriebene Funktion mit Funktionskörper
+    return a + b;
+}
+```
+
+Wenn eine Funktion keine Parameter hat, schreibe `(void)`. Wenn sie nichts zurückgibt, benutze `void` als Rückgabetyp.
+
+Sehr kleine Beispiele:
+```c
+void sagHallo(void) {     // keine Rückgabe, keine Parameter
+    ausgabe1 = 1;         // einfache Aktion (Hilfsvariable setzen)
+}
+```
+
+Im Basisprogramm vom Crazy Car Projekt sind bereits einige Funktion erstellt worden, auf die zugegriffen werden können. Einige wurden bereits in diesem Kurs verwendet wie die Funktionen zum ansteueren der LEDs. Folgende Funktione können für die eigene Implementierung verwendet werden: 
+```c
+void servo(int16_t swert);  // Lenkung setzen
+int8_t getServo(void);      // aktuellen Lenkwert lesen
+
+void fahr(int16_t fwert);   // Motor setzen
+int8_t getFahr(void);       // aktuellen Fahrwert lesen
+```
+
+> 📋 **Übung**
+> - Steuere in `uebung7()` Servo und Motor an und überprüfe die Auswirkung auf die Lenkung und den Motor.
+> - Schreibe eine Funktion `setServoUndAnzeigen(int16_t v)`, die `servo(v)` aufruft und den Wert in `ausgabe1` schreibt, damit du ihn mit `log`/`log++` im Terminal prüfen kannst.
+
+
+# Datentypen
+<!-- Float  -->
 
 # Die main-Funktion
 <!--  -->
@@ -290,8 +417,5 @@ if ((messwertV > 200 && messwertL > 200) || messwertR > 100) {
 # Globale Variablen
 <!--  -->
 
-# Datentypen
-<!--  -->
 
-# Klammern
-<!--  -->
+<!-- Inhaltsverzeichnis und am Ende jeden Kapitels einen Link auf das Inhaltsverzeichnis -->
