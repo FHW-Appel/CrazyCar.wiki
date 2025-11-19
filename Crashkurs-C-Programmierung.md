@@ -145,26 +145,125 @@ void meineFunktion(void) {
     // Diese Funktion gibt nichts zurück
 }
 ```
-
 ## Übung: Überlauf bei Variablen
-Ein Überlauf passiert, wenn eine Variable einen größeren Wert speichern soll, als ihr Typ erlaubt. Dann "springt" der Wert auf den Anfangsbereich zurück oder wird negativ.
-
 > 📋 **Übung**
 >
 > Schreibe eine Funktion, die einer Hilfsvariablen (z.B. `ausgabe1`, Typ `int16_t`) einen Wert zuweist, der größer ist als 32767. Gib den Wert im Terminal aus.
 > 
-> Beispiel:
-> ```c
-> void uebungUeberlauf(void) {
->     ausgabe1 = 40000; // int16_t kann nur bis 32767 speichern
-> }
-> ```
-> 
+Beispiel:
+```c
+void uebung3(void) {
+    ausgabe1 = 40000; // int16_t kann nur bis 32767 speichern
+}
+```
+
+
+Ein Überlauf passiert, wenn eine Variable einen größeren Wert speichern soll, als ihr Typ erlaubt. Dann "springt" der Wert auf den Anfangsbereich zurück oder wird negativ.
+
+
+
 > Beobachte im Terminal, welcher Wert tatsächlich angezeigt wird. Probiere auch negative Werte oder Werte, die kleiner als -32768 sind.
 > 
 > Erkläre, warum der Wert im Terminal nicht dem entspricht, was du zugewiesen hast. Was passiert, wenn du stattdessen `uint16_t` verwendest?
 
 # Entscheidungen
+
+In einem Programm müssen oft Entscheidungen getroffen werden. Das bedeutet, dass das Programm je nach Situation unterschiedliche Dinge tun soll. Dafür gibt es die Anweisungen `if` und `else`.
+
+## if und else
+Mit `if` kannst du prüfen, ob eine Bedingung wahr ist. Wenn das der Fall ist, wird der Codeblock nach dem `if` ausgeführt. Mit `else` kannst du angeben, was passieren soll, wenn die Bedingung nicht wahr ist.
+
+**Beispiel:**
+```c
+if (bedingung) {
+    // Dieser Code wird ausgeführt, wenn die Bedingung wahr ist
+} else {
+    // Dieser Code wird ausgeführt, wenn die Bedingung falsch ist
+}
+```
+### Vergleichsoperatoren
+
+Vergleichsoperatoren werden in Bedingungen (z. B. `if`) verwendet, um zwei Werte zu vergleichen. Das Ergebnis ist entweder wahr (`true`) oder falsch (`false`).
+
+| Operator | Bedeutung                     | Beispiel          | Ergebnis (für x = 5, y = 3) |
+|---------:|------------------------------|-------------------|----------------------------:|
+| `==`     | gleich                       | `x == y`          | `false`                     |
+| `!=`     | ungleich                     | `x != y`          | `true`                      |
+| `>`      | größer als                   | `x > y`           | `true`                      |
+| `<`      | kleiner als                  | `x < y`           | `false`                     |
+| `>=`     | größer oder gleich           | `x >= y`          | `true`                      |
+| `<=`     | kleiner oder gleich          | `x <= y`          | `false`                     |
+
+Beispiel in einer Bedingung:
+```c
+if (messwertL >= 500) {
+    // Aktion ausführen, wenn messwertL größer oder gleich 500 ist
+}
+```
+
+## Übung: LEDs und Abstandssensoren
+In dieser Übung verwenden wir die LEDs und die globalen Variablen `messwertL`, `messwertR` und `messwertV`. Diese Variablen enthalten die Messwerte von drei Abstandssensoren und werden automatisch aktualisiert.
+
+Beispiel:
+```c
+void uebung4(void) {
+    if (messwertL > 500) {
+        ledPB1(1); // LED an PB1 einschalten
+    } else {
+        ledPB1(0); // LED an PB1 ausschalten
+    }
+}
+```
+
+> 📋 **Übung**
+>
+> Schreibe eine Funktion, die die LEDs basierend auf den Messwerten steuert:
+> * Wenn `messwertL` größer als 500 ist, soll die LED an `ledPB1` eingeschaltet werden, wie im Beispiel dargestellt.
+> * Wenn `messwertR` kleiner als 500 ist, soll die LED an `ledPB2` eingeschaltet werden.
+> Teste die Funktion, indem du mit der Hand den vor die Abstandssensoren fährst.
+
+# Bedingungen Verknüpfen
+## Bedingungen verknüpfen
+
+Oft müssen mehrere Bedingungen gleichzeitig geprüft werden, z. B. „Sensor A ist groß und Sensor B ist klein“ oder „entweder A oder B ist aktiv“. Dazu verwendet man logische Operatoren:
+| Operator | Name     | Bedeutung / Beispiel |
+|----------|----------|----------------------|
+| `&&`     | UND      | Beide Bedingungen müssen wahr sein. z. B.  <br>  `(a > 0) && (b < 5)` |
+| `\|\|`     | ODER     | Mindestens eine Bedingung muss wahr sein. z. B.  <br>  `(a == 1) \|\| (b == 2)` |
+| `!`      | NICHT    | Negiert eine Bedingung. z. B.  <br>  `!(a > 5)` |
+| `()`     | Klammern | Gruppen Bedingungen und steuern die Auswertungsreihenfolge. z. B.  <br>  `(a > b) && (c < d)` |
+
+Hinweis: Bei den Abstandssensoren gilt hier: ein großer Messwert bedeutet einen kleineren Abstand (Objekt ist näher). 
+
+Beispiele:
+```c
+if (messwertL > 500 && messwertR > 500) {
+    // links und rechts zeigen sehr nahen Abstand
+}
+
+if (messwertV > 300 || messwertL > 300) {
+    // vorne oder links ist etwas nah
+}
+
+if (!(messwertR > 200)) {
+    // wenn messwertR nicht sehr groß ist (also nicht sehr nah)
+}
+```
+
+Achte auf die Lesbarkeit: setze Klammern, wenn Ausdrücke komplex werden:
+```c
+if ((messwertV > 200 && messwertL > 200) || messwertR > 100) {
+    // komplexe Bedingung: vorne UND links sind nah, oder rechts ist nah
+}
+```
+
+> 📋 **Übung**
+> - Implementiere eine Funktion, die folgende Regeln umsetzt:
+>   1. Schalte alle LEDs an, wenn vorne, links und rechts sehr nah ist (Wert ist größer 800).
+> - Teste die Funktion am Fahrzeug über das Terminal (mit `log`/`log++`) und passe ggf. die Schwellwerte an.
+> - Kommentiere nach dem Test den Aufruf `uebung5()` in CrazyCarMain.c aus, damit spätere Programme nicht gestört werden.
+
+# Entscheidungen II
 <!--  -->
 
 # Wiederholungen
